@@ -63,7 +63,7 @@ plt.xlabel('Time since last update')
 plt.ylabel('Number of Extensions')
 plt.xticks(rotation=45, ha='right')
 plt.tight_layout()
-plt.savefig("./update-frequency.png")
+plt.savefig("./analysis-results/update-frequency.png")
 
 # Extract user amounts and calculate CDF
 user_amounts = np.array([ext['users_amount'] for ext in data.values()])
@@ -78,7 +78,7 @@ plt.xlabel('Number of Users (log scale)')
 plt.ylabel('CDF')
 plt.title('Cumulative Distribution Function of Browser Extensions by Number of Users')
 plt.tight_layout()
-plt.savefig("./user-distribution-cdf.png")
+plt.savefig("./analysis-results/user-distribution-cdf.png")
 
 # Define a function to categorize permissions
 def categorize_permission(permission):
@@ -132,7 +132,7 @@ plt.yticks([r + bar_width/2 for r in range(len(labels))], labels)
 plt.legend()
 
 plt.tight_layout()
-plt.savefig("./permission-distribution-hue.png")
+plt.savefig("./analysis-results/permission-distribution-hue.png")
 
 # Extract badges and count occurrences
 badges = [ext['badge'] for ext in data.values()]
@@ -164,4 +164,4 @@ for bar in bars:
 
 plt.xlabel('Number of Extensions (log scale)')
 plt.tight_layout()
-plt.savefig("./badge-distribution.png")
+plt.savefig("./analysis-results/badge-distribution.png")
